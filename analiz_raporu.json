@@ -1,0 +1,20 @@
+{
+    "tarih": "2026-08-06 00:43:14",
+    "dosya_adi": "ornek_metin.txt",
+    "istatistikler": {
+        "karakter_sayisi": 119,
+        "kelime_sayisi": 9,
+        "satir_sayisi": 3
+    },
+    "ayiklanan_veriler": {
+        "epostalar": [
+            "ilguny929@gmail.com"
+        ],
+        "web_siteleri": [
+            "https://www.linkedin.com/in/yunus-ilg"
+        ],
+        "telefonlar": [
+            " 0535515254"
+        ]
+    }
+}

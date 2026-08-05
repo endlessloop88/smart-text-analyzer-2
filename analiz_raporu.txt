@@ -1,0 +1,13 @@
+=== AKILLI METİN ANALİZ RAPORU ===
+Analiz Edilen Dosya: ornek_metin.txt
+Analiz Tarihi: 2026-08-06 00:43:14
+
+--- İSTATİSTİKLER ---
+Karakter Sayısı: 119
+Kelime Sayısı: 9
+Satir Sayısı: 3
+
+--- BULUNAN VERİLER ---
+E-postalar: ['ilguny929@gmail.com']
+Web Siteleri: ['https://www.linkedin.com/in/yunus-ilg']
+Telefonlar: [' 0535515254']
