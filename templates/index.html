@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Akıllı Metin Asistanı</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; background-color: #f9f9f9; }
+        .container { max-width: 600px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        textarea { width: 100%; height: 120px; padding: 10px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 20px; padding: 10px; background: #e9ecef; border-radius: 4px; white-space: pre-wrap; }
+        .stats { margin-bottom: 20px; font-size: 14px; color: #555; font-weight: bold; }
+        .download-btn { display: none; margin-top: 15px; background: #28a745; color: white; padding: 8px 15px; text-decoration: none; border-radius: 4px; display: inline-block; }
+        .download-btn:hover { background: #218838; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Akıllı Metin Asistanı</h2>
+
+        <!-- İstatistik Paneli -->
+        <div class="stats">
+            Toplam Analiz: <span id="totalAnalyses">0</span> | İşlenen Toplam Karakter: <span id="totalChars">0</span>
+        </div>
+
+        <form id="analyzeForm">
+            <textarea name="text" id="textInput" placeholder="Analiz edilmesini istediğiniz metni buraya yazın..."></textarea>
+            <br>
+            <button type="submit">Analiz Et</button>
+        </form>
+
+        <div id="resultBox" class="result" style="display:none;"></div>
+
+        <!-- Rapor İndir Butonu -->
+        <a id="downloadBtn" class="download-btn" href="#" style="display:none;" target="_blank">Raporu İndir (.txt)</a>
+    </div>
+
+    <script>
+        // İstatistikleri yükle
+        async function loadStats() {
+            try {
+                const response = await fetch('/stats');
+                const data = await response.json();
+                document.getElementById('totalAnalyses').innerText = data.total_analyses;
+                document.getElementById('totalChars').innerText = data.total_chars;
+            } catch (e) {
+                console.error("İstatistikler yüklenemedi", e);
+            }
+        }
+
+        loadStats();
+
+        // Form gönderimi
+        document.getElementById('analyzeForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const text = document.getElementById('textInput').value;
+            const resultBox = document.getElementById('resultBox');
+
+            resultBox.style.display = 'block';
+            resultBox.innerText = 'Analiz yapılıyor, lütfen bekleyin...';
+
+            const response = await fetch('/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ 'text': text })
+            });
+
+            const data = await response.json();
+            resultBox.innerText = "Sonuç:\n" + data.result;
+
+            // İndir butonunu aktif et ve ID bağla
+            if (data.record_id) {
+                const downloadBtn = document.getElementById('downloadBtn');
+                downloadBtn.href = `/export/${data.record_id}`;
+                downloadBtn.style.display = 'inline-block';
+            }
+
+            // İstatistikleri güncelle
+            loadStats();
+        });
+    </script>
+</body>
+</html>
